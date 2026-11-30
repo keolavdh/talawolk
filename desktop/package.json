@@ -1,0 +1,23 @@
+{
+  "name": "talawolk",
+  "productName": "Talawolk",
+  "version": "1.0.0",
+  "description": "A private, encrypted journal for typing and handwriting.",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "app.talawolk.desktop",
+    "productName": "Talawolk",
+    "files": ["main.js", "preload.js", "package.json", { "from": "../web", "to": "web" }],
+    "win": { "target": "portable", "icon": "../web/icons/icon-256.png" },
+    "portable": { "artifactName": "Talawolk.exe" }
+  }
+}
